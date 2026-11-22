@@ -14,4 +14,11 @@ public class MemberDao {
 		return memDB.get(memberDto.getMemId()) != null ? 1 : 0;
 	}
 
+	public MemberDto selectMemberByMemIdAndMemPw(String memId) {
+		
+		MemberDto memberDto = memDB.get(memId);
+		
+		return memberDto;
+	}
+
 }

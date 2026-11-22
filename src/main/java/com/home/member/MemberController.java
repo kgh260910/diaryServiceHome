@@ -44,6 +44,15 @@ public class MemberController extends HttpServlet {
 			
 			break;
 			
+		case "/signin.mem":
+			nextPage = "view/member/signin_form.jsp";
+			
+			break;
+			
+		case "/signin_confirm.mem":
+			
+			int resultForSignIn = memberService.signinConfirm(request, response);
+			
 		}
 		
 		RequestDispatcher requestDispatcher = request.getRequestDispatcher(nextPage);
