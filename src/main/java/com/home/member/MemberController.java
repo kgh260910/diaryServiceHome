@@ -24,7 +24,7 @@ public class MemberController extends HttpServlet {
 		String contextPath = request.getContextPath();
 		String command = RequestURI.substring(contextPath.length());
 		
-		MemberService memberService = null;
+		MemberService memberService = new MemberService();
 		String nextPage = null;
 		
 		switch (command) {
@@ -33,7 +33,6 @@ public class MemberController extends HttpServlet {
 			break;
 			
 		case "/signup_confirm.mem":
-			memberService = new MemberService();
 			
 			int resultForSignUp = memberService.signupConfirm(request, response);
 			
