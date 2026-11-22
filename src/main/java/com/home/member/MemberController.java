@@ -28,9 +28,8 @@ public class MemberController extends HttpServlet {
 		String nextPage = null;
 		
 		switch (command) {
-		case 1:
-			
-			
+		case "/signup.mem":
+			nextPage = "view/member/signup_form.jsp";
 			break;
 		}
 		
