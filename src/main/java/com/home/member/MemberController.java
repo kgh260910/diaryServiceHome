@@ -31,6 +31,20 @@ public class MemberController extends HttpServlet {
 		case "/signup.mem":
 			nextPage = "view/member/signup_form.jsp";
 			break;
+			
+		case "/signup_confirm.mem":
+			memberService = new MemberService();
+			
+			int resultForSignUp = memberService.signupConfirm(request, response);
+			
+			if (resultForSignUp == 1) {
+				nextPage = "view/member/signup_ok.jsp";
+			} else {
+				nextPage = "view/member/signup_ng.jsp";
+			}
+			
+			break;
+			
 		}
 		
 		RequestDispatcher requestDispatcher = request.getRequestDispatcher(nextPage);
