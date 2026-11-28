@@ -2,6 +2,7 @@ package com.home.member;
 
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
 
 public class MemberService {
 	
@@ -38,6 +39,13 @@ public class MemberService {
 			return SIGN_IN_OK;
 		
 		return SIGN_IN_NG;
+	}
+
+	public void signoutConfirm(HttpServletRequest request, HttpServletResponse response) {
+		
+		HttpSession session = request.getSession();
+		session.removeAttribute(Config.SIGNINED_MEMBER_ID);
+		
 	}
 	
 	
