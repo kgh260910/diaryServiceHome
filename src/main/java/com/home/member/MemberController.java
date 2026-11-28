@@ -53,6 +53,13 @@ public class MemberController extends HttpServlet {
 			
 			int resultForSignIn = memberService.signinConfirm(request, response);
 			
+			if (resultForSignIn == MemberService.SIGN_IN_OK) {
+				nextPage = "view/member/signin_ok.jsp";
+			} else {
+				nextPage = "view/member/sigin_ng.jsp";
+			}
+			break;
+			
 		}
 		
 		RequestDispatcher requestDispatcher = request.getRequestDispatcher(nextPage);
