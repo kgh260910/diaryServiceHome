@@ -29,7 +29,8 @@ public class MemberController extends HttpServlet {
 		
 		switch (command) {
 		case "/signup.mem":
-			nextPage = "view/member/signup_form.jsp";
+//			nextPage = "view/member/signup_form.jsp";
+			nextPage = generateView("signup_form");
 			break;
 			
 		case "/signup_confirm.mem":
@@ -37,15 +38,15 @@ public class MemberController extends HttpServlet {
 			int resultForSignUp = memberService.signupConfirm(request, response);
 			
 			if (resultForSignUp == 1) {
-				nextPage = "view/member/signup_ok.jsp";
+				nextPage = generateView("signup_ok");
 			} else {
-				nextPage = "view/member/signup_ng.jsp";
+				nextPage = generateView("signup_ng");
 			}
 			
 			break;
 			
 		case "/signin.mem":
-			nextPage = "view/member/signin_form.jsp";
+			nextPage = generateView("signin_form");
 			
 			break;
 			
@@ -54,9 +55,9 @@ public class MemberController extends HttpServlet {
 			int resultForSignIn = memberService.signinConfirm(request, response);
 			
 			if (resultForSignIn == MemberService.SIGN_IN_OK) {
-				nextPage = "view/member/signin_ok.jsp";
+				nextPage = generateView("signin_ok");
 			} else {
-				nextPage = "view/member/sigin_ng.jsp";
+				nextPage = generateView("sigin_ng");
 			}
 			break;
 			
@@ -71,6 +72,13 @@ public class MemberController extends HttpServlet {
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		request.setCharacterEncoding("UTF-8");
 		doGet(request, response);
+	}
+	
+	private String generateView(String viewName) {
+		
+		String view = "view/member/" + viewName + ".jsp";
+		
+		return view;
 	}
 
 }
