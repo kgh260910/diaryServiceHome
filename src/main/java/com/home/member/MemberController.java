@@ -64,6 +64,7 @@ public class MemberController extends HttpServlet {
 		case "/signout.mem":
 			
 			memberService.signoutConfirm(request, response);
+			nextPage = "/";
 			
 			break;
 			
